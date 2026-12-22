@@ -8,7 +8,7 @@ app.use(express.static(__dirname + '/public'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
+const PRIVATE_APP_ACCESS = process.env.paa;
 
 
 app.get('/', async (req, res) => {
@@ -20,7 +20,7 @@ app.get('/', async (req, res) => {
     res.render('homepage', { title: 'Inverters | HS1 Practicums', data: raspuns.data.results });
   } catch (error) {
     console.error(error.response?.data || error.message);
-    res.status(500).send('Nu s-au putut citi datele.');
+    res.status(500).send('Data could not be retrieved.');
   }
 });
 
@@ -48,7 +48,7 @@ app.post('/update-cobj', async (req, res) => {
     res.redirect('/');
   } catch (error) {
     console.error(error.response?.data || error.message);
-    res.status(500).send('Nu s-a putut salva.');
+    res.status(500).send('Data could not be saved.');
   }
 });
 
