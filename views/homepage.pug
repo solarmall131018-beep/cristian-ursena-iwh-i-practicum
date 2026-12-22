@@ -1,0 +1,20 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1= title
+    a(href="/update-cobj") Add to this table
+    table
+      thead
+        tr
+          th Name
+          th Brand
+          th Power (kW)
+      tbody
+        each carte in data
+          tr
+            td= carte.properties.name
+            td= carte.properties.brand
+            td= carte.properties.power_kw
