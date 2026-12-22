@@ -1,0 +1,16 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1= title
+    a(href="/") Return to the homepage
+    form(action="/update-cobj", method="POST")
+      label(for="name") Name
+      input#name(type="text", name="name", required)
+      label(for="brand") Brand
+      input#brand(type="text", name="brand", required)
+      label(for="power_kw") Power kW
+      input#power_kw(type="number", name="power_kw", step="any", required)
+      button(type="submit") Salvează
