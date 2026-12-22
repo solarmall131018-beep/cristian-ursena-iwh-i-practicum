@@ -16,8 +16,8 @@ app.get('/', async (req, res) => {
   const headers = { Authorization: `Bearer ${PRIVATE_APP_ACCESS}` };
 
   try {
-    const raspuns = await axios.get(url, { headers });
-    res.render('homepage', { title: 'Inverters | HS1 Practicums', data: raspuns.data.results });
+    const response = await axios.get(url, { headers });
+    res.render('homepage', { title: 'Inverters | HS1 Practicums', data: response.data.results });
   } catch (error) {
     console.error(error.response?.data || error.message);
     res.status(500).send('Data could not be retrieved.');
